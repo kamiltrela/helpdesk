@@ -1,5 +1,7 @@
 # Helpdesk
 
+[![Deploy](https://github.com/kamiltrela/helpdesk/actions/workflows/deploy.yml/badge.svg)](https://github.com/kamiltrela/helpdesk/actions/workflows/deploy.yml)
+
 Live demo at **[helpdesk.kamiltrela.com](https://helpdesk.kamiltrela.com)**. Click a role on the sign-in page; no account needed.
 
 A ticketing system for a support team, built around three questions: what's urgent, who owns it, and is it about to breach its SLA? I worked as an AppOps technician on Zendesk, Intercom and Jira for three and a half years, so this is the tool I'd want on the other side of the desk.
@@ -54,3 +56,12 @@ cd web && npx ng test --watch=false
 ## Deploy
 
 Pushing to `main` runs the API and web tests, builds one image, pushes it to GHCR, and deploys it to `/opt/apps/helpdesk` on the VPS (once `DEPLOY_ENABLED` is `true`). Caddy serves it at `helpdesk.kamiltrela.com`. See [vps-infrastructure](https://github.com/kamiltrela/vps-infrastructure).
+
+## Part of kamiltrela.com
+
+Every project runs on one self-managed VPS. The others:
+
+- **Portfolio**: [kamiltrela.com](https://kamiltrela.com) · [source](https://github.com/kamiltrela/portfolio)
+- **Uptime monitor**: [status.kamiltrela.com](https://status.kamiltrela.com) · [source](https://github.com/kamiltrela/uptime-monitor)
+- **Log explorer**: [logs.kamiltrela.com](https://logs.kamiltrela.com) · [source](https://github.com/kamiltrela/log-explorer)
+- **Infrastructure and Grafana**: [grafana.kamiltrela.com](https://grafana.kamiltrela.com) · [source](https://github.com/kamiltrela/vps-infrastructure)
