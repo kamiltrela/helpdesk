@@ -23,14 +23,17 @@ export class Auth {
   async logout() { await firstValueFrom(this.api.logout()); this.user.set(null); }
 }
 
+// inject() only works synchronously, so grab everything before the first await.
 export const authGuard: CanActivateFn = async () => {
   const auth = inject(Auth);
+  const router = inject(Router);
   await auth.ensureLoaded();
-  return auth.user() ? true : inject(Router).parseUrl('/login');
+  return auth.user() ? true : router.parseUrl('/login');
 };
 
 export const staffGuard: CanActivateFn = async () => {
   const auth = inject(Auth);
+  const router = inject(Router);
   await auth.ensureLoaded();
-  return auth.isStaff() ? true : inject(Router).parseUrl('/tickets');
+  return auth.isStaff() ? true : router.parseUrl('/tickets');
 };
