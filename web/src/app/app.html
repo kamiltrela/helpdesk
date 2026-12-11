@@ -1,0 +1,20 @@
+<header class="topbar">
+  <a routerLink="/" class="brand mono">helpdesk</a>
+  @if (auth.user(); as u) {
+    <nav>
+      @if (auth.isStaff()) { <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a> }
+      <a routerLink="/tickets" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: false }">Tickets</a>
+      @if (auth.isAdmin()) { <a routerLink="/users" routerLinkActive="active">Users</a> }
+    </nav>
+    <div class="who small">
+      <span>{{ u.name }} <span class="muted">· {{ u.role }}</span></span>
+      <button type="button" class="link" (click)="logout()">Sign out</button>
+    </div>
+  }
+</header>
+<main><router-outlet /></main>
+<footer class="small muted">
+  Built with ASP.NET Core, EF Core, SQLite and Angular ·
+  <a href="https://github.com/kamiltrela/helpdesk">Source</a> ·
+  <a href="https://kamiltrela.com/projects/helpdesk">How it works</a>
+</footer>

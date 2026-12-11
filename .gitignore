@@ -1,0 +1,7 @@
+node_modules/
+bin/
+obj/
+api/Helpdesk.Api/wwwroot/
+api/Helpdesk.Api/data/
+.angular/
+*.db

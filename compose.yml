@@ -1,0 +1,23 @@
+# Runs on the VPS in /opt/apps/helpdesk. No secrets needed: SQLite lives in a volume.
+services:
+  web:
+    image: ghcr.io/${GHCR_OWNER:-kamiltrela}/helpdesk:${IMAGE_TAG:-latest}
+    container_name: helpdesk
+    restart: unless-stopped
+    environment:
+      Demo__Enabled: "true"
+      Demo__ResetEveryHours: "6"
+    volumes:
+      - data:/data
+    networks: [web]
+    deploy:
+      resources:
+        limits:
+          memory: 384m
+
+volumes:
+  data:
+
+networks:
+  web:
+    external: true
